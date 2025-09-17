@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Blog Home</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .filter-form { background: #f5f5f5; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+            .filter-form input { margin: 5px; padding: 8px; border: 1px solid #ddd; border-radius: 3px; }
+            .filter-form button { background: #007cba; color: white; padding: 8px 15px; border: none; border-radius: 3px; cursor: pointer; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+            th { background-color: #f2f2f2; }
+            tr:nth-child(even) { background-color: #f9f9f9; }
+            .clear-btn { background: #dc3545; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <h1>Blog Posts</h1>
+        
+        <!-- Filter Form -->
+        <div class="filter-form">
+            <form method="GET">
+                <input type="text" name="title" placeholder="Filter by title" value="{{ title_filter }}">
+                <input type="text" name="content" placeholder="Filter by content" value="{{ content_filter }}">
+                <input type="text" name="author" placeholder="Filter by author" value="{{ author_filter }}">
+                <button type="submit">Filter</button>
+                <a href="{% url 'blogs-home' %}"><button type="button" class="clear-btn">Clear</button></a>
+            </form>
+        </div>
+
+        <!-- Posts Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Authors</th>
+                    <th>Date Posted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.content|truncatewords:20 }}</td>
+                    <td>
+                        {% for author in post.authors.all %}
+                            {{ author.username }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            No authors
+                        {% endfor %}
+                    </td>
+                    <td>{{ post.data_posted|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #666;">No posts found matching your filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p><strong>Total posts:</strong> {{ posts.count }}</p>
+    </body>
+</html>
