@@ -31,7 +31,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-  
+    'django_tables2',
+    'Agents',
     'unfold',
     # 'grappelli',   # must be before 'django.contrib.admin'
     'django.contrib.admin',

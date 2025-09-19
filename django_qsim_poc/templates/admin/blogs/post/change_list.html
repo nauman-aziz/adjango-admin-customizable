@@ -1,0 +1,75 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_list %}
+
+{% block content %}
+<style>
+.horizontal-filters {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.filter-group label {
+    font-weight: bold;
+    font-size: 13px;
+}
+.filter-group select {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: white;
+    width: 120px;
+}
+</style>
+
+<div class="horizontal-filters">
+    <!-- {% if cl.date_hierarchy %}
+        <div class="filter-group">
+            <label>{% trans 'Date' %}:</label>
+            {% date_hierarchy cl %}
+        </div>
+    {% endif %} -->
+    
+   {% for spec in cl.filter_specs %}
+  <div class="filter-group">
+    <label>{{ spec.title }}:</label>
+    {% with choices=spec.choices %}
+      <select onchange="window.location.href=this.value">
+        {% for choice in choices %}
+          <option value="{{ choice.query_string|iriencode }}"
+                  {% if choice.selected %}selected{% endif %}>
+            {{ choice.display }}
+          </option>
+        {% endfor %}
+      </select>
+    {% endwith %}
+  </div>
+{% endfor %}
+
+
+    <!-- {% for spec in cl.filter_specs %}
+        <div class="filter-group">
+            <label>{{ spec.title }}:</label>
+            <select onchange="window.location.href=this.value">
+                {% for choice in spec.choices %}
+                    <option value="{{ choice.query_string|iriencode }}" 
+                            {% if choice.selected %}selected{% endif %}>
+                        {{ choice.display }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endfor %} -->
+</div>
+
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "admin/change_list.html" %}
+{% load render_table from django_tables2 %}
+
+{% block result_list %}
+<div class="card shadow-sm border-0 my-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Agents</h5>
+        <a href="{% url 'admin:Agents_agent_add' %}" class="btn btn-light btn-sm">+ Add Agent</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive gap-20">
+            {% render_table custom_table %}
+        </div>
+    </div>
+</div>
+{% endblock %}

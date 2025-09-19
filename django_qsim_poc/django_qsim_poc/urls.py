@@ -18,7 +18,9 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path("grappelli/", include("grappelli.urls")),  # Grappelli dashboard
+    # path("grappelli/", include("grappelli.urls")),  # Grappelli dashboard
     path("" , include('blogs.urls')),
-    path('admin/', admin.site.urls)
+    path('admin/', admin.site.urls),
+    path('agents/', include('Agents.urls')),
+   
 ]
